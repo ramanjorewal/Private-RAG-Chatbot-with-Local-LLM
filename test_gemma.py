@@ -1,4 +1,4 @@
-from huggingface_hub import InferenceClient
+from app.llm import load_tinyllama_model, generate_response
 import traceback
 import time
 import os
@@ -7,26 +7,22 @@ from dotenv import load_dotenv
 load_dotenv()
 
 try:
-    print("⏳ Loading Gemma-3n pipeline...")
+    print("⏳ Loading TinyLlama model...")
     start = time.time()
-    hf_token = os.getenv("HUGGINGFACE_TOKEN")
-    client = InferenceClient(model="google/gemma-3n-e4b-it", token=hf_token)
-    print(f"✅ Gemma-3n is accessible and loaded! (Loaded in {time.time()-start:.1f}s)")
+    
+    # Load the model and tokenizer
+    model, tokenizer = load_tinyllama_model()
+    
+    print(f"✅ TinyLlama model loaded successfully! (Loaded in {time.time()-start:.1f}s)")
 
     # Example question
-    prompt = [
-        {
-            "role": "user",
-            "content": [
-                {"type": "text", "text": "Explain black holes in simple terms."}
-            ],
-        }
-    ]
+    prompt = "Explain black holes in simple terms."
 
     print("⏳ Running inference...")
-    response = client.text_generation("Explain black holes in simple terms.")
+    response = generate_response(model, tokenizer, prompt)
     print("✅ Inference complete!")
-    print(response)
+    print("Response:", response)
+    
 except Exception as e:
     print("❌ An error occurred:")
     traceback.print_exc()

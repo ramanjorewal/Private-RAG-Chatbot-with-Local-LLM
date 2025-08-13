@@ -1,9 +1,7 @@
 # Core
-#transformers
 faiss-cpu
 langchain
-langchain-community  # added
-#you
+langchain-community
 transformers>=4.53.0
 torch
 accelerate
@@ -13,7 +11,6 @@ sentence-transformers
 google-api-python-client
 # UI
 PyQt6
-#pyqt6-tools
 # Notifications
 win10toast; platform_system == "Windows"
 pync; platform_system == "Darwin"
@@ -21,5 +18,8 @@ pync; platform_system == "Darwin"
 boto3
 # Packaging
 pyinstaller
-
 python-dotenv
+# Backend API
+Flask
+# UI API
+requests
